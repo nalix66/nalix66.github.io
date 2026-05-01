@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nalix — Cybersecurity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #000000;
+            --surface: #0a0a0a;
+            --surface-hover: #1a1a1a;
+            --border: #222222;
+            --border-light: #333333;
+            --text: #ffffff;
+            --text-secondary: #999999;
+            --text-muted: #555555;
+            --accent: #ffffff;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Motion blur global sur le curseur */
+        * {
+            cursor: default;
+        }
+        a, button, .service-card, .discord-section, .stat-item, input, textarea, select, .header-cta, .submit-btn, .discord-btn, .btn-primary, .btn-outline {
+            cursor: pointer;
+            transition: filter 0.15s ease;
+        }
+        a:active, button:active, .service-card:active, .discord-section:active, .header-cta:active, .submit-btn:active, .discord-btn:active, .btn-primary:active, .btn-outline:active {
+            filter: blur(0.5px);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 0 48px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        header.scrolled {
+            background: rgba(0, 0, 0, 0.95);
+            border-bottom-color: var(--border-light);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo span {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+        .logo-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.6); }
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: white;
+            transition: var(--transition);
+        }
+        nav a:hover {
+            color: var(--text);
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .header-cta {
+            padding: 10px 24px;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .header-cta:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+        }
+        .header-cta:active {
+            transform: scale(0.97);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 48px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            letter-spacing: 0.3px;
+            animation: fadeInDown 0.8s 0.2s both;
+        }
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 88px);
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s 0.3s both;
+        }
+        .hero h1 .outline {
+            color: transparent;
+            -webkit-text-stroke: 1.5px white;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+            animation: fadeInUp 0.8s 0.4s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s 0.5s both;
+        }
+
+        .btn-primary {
+            padding: 16px 36px;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(255, 255, 255, 0.12);
+        }
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+            filter: blur(0.5px);
+        }
+
+        .btn-outline {
+            padding: 16px 36px;
+            background: transparent;
+            color: white;
+            border: 1px solid var(--border-light);
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-outline:hover {
+            border-color: white;
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .btn-outline:active {
+            transform: scale(0.98);
+            filter: blur(0.5px);
+        }
+
+        /* ===== RIPPLE ===== */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: ripple-anim 0.6s ease-out forwards;
+        }
+        .ripple.white-ripple {
+            background: rgba(255, 255, 255, 0.4);
+        }
+        .ripple.dark-ripple {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes ripple-anim {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SCROLL INDICATOR ===== */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: fadeInUp 1s 1.5s both;
+        }
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--border-light), transparent);
+            position: relative;
+            overflow: hidden;
+        }
+        .scroll-line::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: white;
+            animation: scroll-dot 2s ease-in-out infinite;
+        }
+        @keyframes scroll-dot {
+            0% { top: -50%; }
+            100% { top: 100%; }
+        }
+
+        /* ===== SECTION ===== */
+        section {
+            padding: 100px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 52px);
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .section-sub {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin-bottom: 60px;
+            line-height: 1.7;
+        }
+
+        /* ===== SERVICES ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .service-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .service-card:hover {
+            border-color: var(--border-light);
+            transform: translateY(-4px);
+        }
+        .service-card:active {
+            transform: translateY(-2px) scale(0.99);
+            filter: blur(0.5px);
+        }
+
+        .service-card .icon {
+            font-size: 28px;
+            margin-bottom: 20px;
+            display: block;
+            font-family: 'DM Mono', monospace;
+            color: var(--text-muted);
+        }
+
+        .service-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-top: 80px;
+        }
+        .stat-item {
+            background: var(--surface);
+            padding: 40px 32px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: default;
+        }
+        .stat-item:active {
+            background: var(--surface-hover);
+            filter: blur(0.5px);
+        }
+        .stat-number {
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 6px;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* ===== DISCORD ===== */
+        .discord-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .discord-section:active {
+            transform: scale(0.99);
+            filter: blur(0.5px);
+        }
+
+        .discord-section .left h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .discord-section .left p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            max-width: 400px;
+            line-height: 1.7;
+        }
+
+        .discord-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .discord-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+        .discord-btn:active {
+            transform: scale(0.96);
+            filter: blur(0.5px);
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-form {
+            max-width: 640px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            letter-spacing: 0.5px;
+        }
+        .form-group label .required {
+            color: var(--text-muted);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 14px 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            transition: var(--transition);
+            outline: none;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--border-light);
+            background: var(--surface-hover);
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        .form-group select {
+            appearance: none;
+            cursor: pointer;
+        }
+        .form-group select option {
+            background: #000;
+            color: white;
+        }
+
+        .form-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .form-hint.valid {
+            color: #aaa;
+        }
+        .form-hint.error {
+            color: #ff4444;
+        }
+
+        .form-error {
+            font-size: 13px;
+            color: #ff4444;
+            display: none;
+        }
+
+        .submit-btn {
+            padding: 16px 32px;
+            background: white;
+            color: black;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 40px rgba(255, 255, 255, 0.1);
+        }
+        .submit-btn:active {
+            transform: translateY(0) scale(0.98);
+            filter: blur(0.5px);
+        }
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== TOAST ===== */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .toast {
+            padding: 14px 24px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            animation: toast-in 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            backdrop-filter: blur(20px);
+        }
+        .toast.error {
+            border-color: #ff4444;
+        }
+        .toast.success {
+            border-color: #666;
+        }
+        .toast.removing {
+            animation: toast-out 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes toast-in {
+            from { opacity: 0; transform: translateX(60px) scale(0.95); }
+            to { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes toast-out {
+            from { opacity: 1; transform: translateX(0) scale(1); }
+            to { opacity: 0; transform: translateX(60px) scale(0.95); }
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            padding: 40px 48px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+        }
+        footer a:hover {
+            color: var(--text);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            header {
+                padding: 0 20px;
+            }
+            nav {
+                display: none;
+            }
+            .hero {
+                padding: 100px 20px 60px;
+            }
+            section {
+                padding: 60px 20px;
+            }
+            .discord-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 28px;
+            }
+            .discord-section .left p {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+            .hero-actions a,
+            .hero-actions button {
+                width: 100%;
+                text-align: center;
+            }
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stat-item {
+                padding: 24px 16px;
+            }
+        }
+
+        /* ===== FADE-IN SCROLL ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+                        transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <a href="#" class="logo">
+            Nalix<span>.</span>
+            <span class="logo-dot"></span>
+        </a>
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+            <a href="https://discord.gg/HTszXFTgeV" target="_blank">Discord</a>
+        </nav>
+        <a href="#contact" class="header-cta">Contact</a>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Disponible pour audits de sécurité
+            </div>
+            <h1>
+                Cybersécurité<br>
+                <span class="outline">sans compromis</span>
+            </h1>
+            <p>
+                Nous aidons les organisations à identifier, comprendre et corriger
+                les vulnérabilités grâce à des tests d'intrusion rigoureux
+                et une recherche offensive en sécurité.
+            </p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn-primary">Nous contacter</a>
+                <a href="#services" class="btn-outline">Nos services</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            DÉFILER
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="fade-in">
+            <div class="section-label">Expertise</div>
+            <h2 class="section-title">Ce qu'on fait</h2>
+            <p class="section-sub">
+                Des applications web aux infrastructures, on simule des attaques
+                réelles pour trouver les vulnérabilités avant les adversaires.
+            </p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <span class="icon">01</span>
+                <h3>Web &amp; Mobile</h3>
+                <p>Analyse approfondie des applications web et API mobiles, incluant les failles d'authentification, injections et erreurs de logique métier.</p>
+            </div>
+            <div class="service-card fade-in">
+                <span class="icon">02</span>
+                <h3>Réseau &amp; Infrastructure</h3>
+                <p>Tests d'intrusion externes et internes, audit de pare-feux, exploitation Active Directory et revues de sécurité cloud.</p>
+            </div>
+            <div class="service-card fade-in">
+                <span class="icon">03</span>
+                <h3>Red Teaming</h3>
+                <p>Simulation d'adversaire complète, mélangeant exploitation technique et ingénierie sociale pour tester vos défenses de bout en bout.</p>
+            </div>
+            <div class="service-card fade-in">
+                <span class="icon">04</span>
+                <h3>Revue de Code</h3>
+                <p>Audit manuel du code source pour identifier les vulnérabilités au niveau implémentation, avec des recommandations concrètes.</p>
+            </div>
+            <div class="service-card fade-in">
+                <span class="icon">05</span>
+                <h3>Ingénierie Sociale</h3>
+                <p>Campagnes de phishing, tests d'intrusion physique et exercices de prétexting pour mesurer la sécurité du facteur humain.</p>
+            </div>
+            <div class="service-card fade-in">
+                <span class="icon">06</span>
+                <h3>Réponse aux Incidents</h3>
+                <p>Analyse forensique, stratégies de confinement et remédiation post-intrusion pour minimiser les dégâts et éviter les récidives.</p>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats fade-in">
+            <div class="stat-item">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Audits réalisés</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">99.7%</div>
+                <div class="stat-label">Taux de détection critique</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">12h</div>
+                <div class="stat-label">Réponse moyenne</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Brèches post-audit</div>
+            </div>
+        </div>
+
+        <!-- Discord -->
+        <div class="discord-section fade-in">
+            <div class="left">
+                <h2>Rejoins la communauté</h2>
+                <p>Connecte-toi avec des chercheurs en sécurité et reste informé des dernières vulnérabilités et outils.</p>
+            </div>
+            <a href="https://discord.gg/HTszXFTgeV" target="_blank" class="discord-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.1a16.1 16.1 0 0 0-4.8 0c-.14-.34-.35-.77-.54-1.1a.09.09 0 0 0-.07-.03c-1.5.26-2.93.71-4.27 1.33-.02 0-.04.01-.05.02-2.72 4.07-3.47 8.03-3.1 11.95 0 .02.01.04.03.05 1.8 1.32 3.53 2.12 5.24 2.65.03.01.06 0 .07-.02.4-.55.76-1.13 1.07-1.74.02-.04 0-.08-.04-.09-.57-.22-1.11-.48-1.64-.78-.04-.02-.04-.08-.01-.11.11-.08.22-.17.33-.25.02-.02.05-.02.07-.01 3.44 1.57 7.15 1.57 10.55 0 .02-.01.05-.01.07.01.11.08.22.17.33.25.04.03.04.09-.01.11-.52.3-1.07.56-1.64.78-.04.01-.05.06-.04.09.32.61.68 1.19 1.07 1.74.03.01.06.02.09.01 1.72-.53 3.45-1.33 5.25-2.65.02-.01.03-.03.03-.05.44-4.53-.73-8.46-3.1-11.95-.01-.01-.03-.02-.04-.02zM8.52 14.91c-1.03 0-1.87-.95-1.87-2.12s.82-2.12 1.87-2.12c1.06 0 1.9.95 1.87 2.12 0 1.17-.84 2.12-1.87 2.12zm6.96 0c-1.03 0-1.87-.95-1.87-2.12s.82-2.12 1.87-2.12c1.06 0 1.9.95 1.87 2.12 0 1.17-.83 2.12-1.87 2.12z"/></svg>
+                Rejoindre Discord
+            </a>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="fade-in" style="text-align:center;">
+            <div class="section-label">Contact</div>
+            <h2 class="section-title">Travaille avec nous</h2>
+            <p class="section-sub" style="margin:0 auto 60px;">
+                Prêt à renforcer tes défenses ? Envoie-nous un message et
+                on te répond sous 12 heures.
+            </p>
+        </div>
+
+        <form class="contact-form fade-in" id="contactForm">
+            <div class="form-group">
+                <label>Nom <span class="required">*</span></label>
+                <input type="text" id="name" placeholder="Ton nom" required />
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="toi@exemple.com" />
+                <div class="form-hint" id="emailHint">Optionnel si le pseudo Discord est fourni</div>
+            </div>
+
+            <div class="form-group">
+                <label>Pseudo Discord</label>
+                <input type="text" id="discord" placeholder="utilisateur ou user#0000" />
+                <div class="form-hint" id="discordHint">Optionnel si l'email est fourni</div>
+            </div>
+
+            <div class="form-group">
+                <label>Sujet <span class="required">*</span></label>
+                <select id="subject" required>
+                    <option value="">Choisis un service</option>
+                    <option value="Web & Mobile">Web &amp; Mobile</option>
+                    <option value="Réseau & Infrastructure">Réseau &amp; Infrastructure</option>
+                    <option value="Red Teaming">Red Teaming</option>
+                    <option value="Revue de Code">Revue de Code</option>
+                    <option value="Ingénierie Sociale">Ingénierie Sociale</option>
+                    <option value="Réponse aux Incidents">Réponse aux Incidents</option>
+                    <option value="Autre">Autre</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Message <span class="required">*</span></label>
+                <textarea id="message" placeholder="Décris ton besoin..." required></textarea>
+            </div>
+
+            <div class="form-error" id="formError">Tu dois fournir un email OU un pseudo Discord.</div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">Envoyer</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <a href="#">Nalix</a> — Sécurité offensive. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // ===== RIPPLE EFFECT =====
+        function createRipple(e, element, colorClass = 'white-ripple') {
+            const rect = element.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            ripple.className = `ripple ${colorClass}`;
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = size + 'px';
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            element.style.position = 'relative';
+            element.style.overflow = 'hidden';
+            element.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        document.querySelectorAll('.btn-primary, .btn-outline, .header-cta, .discord-btn, .submit-btn, .service-card, .discord-section').forEach(el => {
+            el.addEventListener('click', function(e) {
+                const isDark = this.classList.contains('btn-primary') || this.classList.contains('header-cta') || this.classList.contains('discord-btn') || this.classList.contains('submit-btn');
+                createRipple(e, this, isDark ? 'dark-ripple' : 'white-ripple');
+            });
+        });
+
+        // ===== HEADER SCROLL =====
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // ===== FADE-IN ON SCROLL =====
+        const fadeEls = document.querySelectorAll('.fade-in');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeEls.forEach(el => observer.observe(el));
+
+        // ===== FORM VALIDATION =====
+        const form = document.getElementById('contactForm');
+        const emailInput = document.getElementById('email');
+        const discordInput = document.getElementById('discord');
+        const formError = document.getElementById('formError');
+        const submitBtn = document.getElementById('submitBtn');
+        const emailHint = document.getElementById('emailHint');
+        const discordHint = document.getElementById('discordHint');
+
+        function validateContact() {
+            const email = emailInput.value.trim();
+            const discord = discordInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const discordRegex = /^.{2,32}$/;
+
+            const hasEmail = email && emailRegex.test(email);
+            const hasDiscord = discord && discordRegex.test(discord);
+
+            if (email && !hasEmail) {
+                emailHint.className = 'form-hint error';
+                emailHint.textContent = 'Format d\'email invalide';
+            } else if (email && hasEmail) {
+                emailHint.className = 'form-hint valid';
+                emailHint.textContent = '✓ Email valide';
+            } else {
+                emailHint.className = 'form-hint';
+                emailHint.textContent = 'Optionnel si le pseudo Discord est fourni';
+            }
+
+            if (discord && !hasDiscord) {
+                discordHint.className = 'form-hint error';
+                discordHint.textContent = 'Le pseudo doit faire 2 à 32 caractères';
+            } else if (discord && hasDiscord) {
+                discordHint.className = 'form-hint valid';
+                discordHint.textContent = '✓ Pseudo valide';
+            } else {
+                discordHint.className = 'form-hint';
+                discordHint.textContent = 'Optionnel si l\'email est fourni';
+            }
+
+            if (!hasEmail && !hasDiscord && (email || discord)) {
+                formError.style.display = 'block';
+                return false;
+            }
+
+            formError.style.display = 'none';
+            return true;
+        }
+
+        emailInput.addEventListener('input', validateContact);
+        discordInput.addEventListener('input', validateContact);
+
+        // ===== TOASTS =====
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            toast.addEventListener('click', () => {
+                toast.classList.add('removing');
+                setTimeout(() => toast.remove(), 300);
+            });
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.classList.add('removing');
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 4000);
+        }
+
+        // ===== FORM SUBMISSION =====
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = emailInput.value.trim();
+            const discord = discordInput.value.trim();
+            const name = document.getElementById('name').value.trim();
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            const hasEmail = email && emailRegex.test(email);
+            const hasDiscord = discord && discord.length >= 2;
+
+            if (!hasEmail && !hasDiscord) {
+                formError.style.display = 'block';
+                return;
+            }
+            formError.style.display = 'none';
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Envoi...';
+
+            const formData = {
+                name,
+                email: email || 'Non fourni',
+                discord: discord || 'Non fourni',
+                subject,
+                message
+            };
+
+            // Discord webhook
+            try {
+                const webhookPayload = {
+                    embeds: [{
+                        title: 'Nouveau contact — Nalix',
+                        color: 0xffffff,
+                        fields: [
+                            { name: 'Nom', value: formData.name, inline: true },
+                            { name: 'Email', value: formData.email, inline: true },
+                            { name: 'Discord', value: formData.discord, inline: true },
+                            { name: 'Sujet', value: formData.subject, inline: false },
+                            { name: 'Message', value: formData.message, inline: false }
+                        ],
+                        footer: { text: 'Formulaire Nalix' },
+                        timestamp: new Date().toISOString()
+                    }]
+                };
+
+                await fetch('https://discord.com/api/webhooks/1499533802463301772/33QUqc7zuTJIqw82bWQNN3l4Kbk14WyIq-OtbE6YzXnOkCKXlzfe2Y-iesRHIL_z_Y1B', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(webhookPayload)
+                });
+            } catch (err) {
+                console.error('Erreur webhook Discord:', err);
+            }
+
+            // Formspree (email)
+            try {
+                const formspreeData = new FormData();
+                formspreeData.append('name', formData.name);
+                formspreeData.append('email', formData.email);
+                formspreeData.append('discord', formData.discord);
+                formspreeData.append('subject', formData.subject);
+                formspreeData.append('message', formData.message);
+                formspreeData.append('_cc', 'nilsambuhl@proton.me');
+
+                await fetch('https://formspree.io/f/mvgokwqy', {
+                    method: 'POST',
+                    body: formspreeData,
+                    headers: { 'Accept': 'application/json' }
+                });
+            } catch (err) {
+                console.error('Erreur Formspree:', err);
+            }
+
+            showToast('Message envoyé avec succès — réponse sous 12h', 'success');
+            form.reset();
+            emailHint.className = 'form-hint';
+            emailHint.textContent = 'Optionnel si le pseudo Discord est fourni';
+            discordHint.className = 'form-hint';
+            discordHint.textContent = 'Optionnel si l\'email est fourni';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Envoyer';
+        });
+    </script>
+</body>
+</html>
